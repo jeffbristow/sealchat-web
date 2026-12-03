@@ -1,6 +1,20 @@
 =====================================================================
- SEAL CHAT WEB 1.4.0 — the web interface for Seal Chat (PHP, no database)
+ SEAL CHAT WEB 1.5.0 — the web interface for Seal Chat (PHP, no database)
 =====================================================================
+
+WHAT'S NEW IN 1.5.0   (goes with Seal Chat 1.12.1)
+  - Post-quantum encryption (Seal Chat 1.12.0+, ML-KEM-768 + X25519,
+    RFC 9980) shows on the phone too: a blue 🛡 next to contacts whose key
+    has a post-quantum subkey in the chat list, a "🛡 Post-quantum" label
+    at the top of their chat, and a box at the top of the contact page
+    ("Post-quantum encryption, both ways", one way, or "Classic
+    encryption", with their subkey's fingerprint). My Seal Chat ID says
+    when your own key has its post-quantum subkey.
+  - The phone does no encryption with contacts itself: your computer does,
+    and tells the phone which kind is used. With Seal Chat older than
+    1.12.1 nothing changes (it doesn't say).
+  Updating: admin.php → Updates → Update now (or ⋯ → Updates on the
+  phone). Changed: app.js, app.css, index.php, lib.php, README.txt.
 
 WHAT'S NEW IN 1.4.0   (goes with Seal Chat 1.11.0)
   - Your contacts' Seal IDs, as your computer checked them: a small Seal

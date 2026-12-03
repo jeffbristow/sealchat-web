@@ -189,7 +189,7 @@ $webUpdate = sc_update_available();   // 1.2.0: from the last check only — no 
       <header class="chat-head">
         <button id="btnBack" class="icon-btn back" aria-label="Back">‹</button>
         <div id="chAvatar"></div>
-        <button id="chTitle" class="grow ch-title" aria-label="Contact details"><span class="ch-name-row"><b id="chName"></b><span id="chSealId" class="sid-pill hidden"></span></span><div id="chSub" class="muted small"></div></button>
+        <button id="chTitle" class="grow ch-title" aria-label="Contact details"><span class="ch-name-row"><b id="chName"></b><span id="chSealId" class="sid-pill hidden"></span><span id="chPq" class="pq-pill hidden" title="Post-quantum encryption (ML-KEM-768 + X25519)" aria-label="Post-quantum encryption">🛡<span class="pq-t"> Post-quantum</span></span></span><div id="chSub" class="muted small"></div></button>
         <button id="btnInfo" class="icon-btn" aria-label="Contact details">ⓘ</button>
       </header>
       <div id="msgList" class="msg-list"></div>
@@ -249,6 +249,7 @@ $webUpdate = sc_update_available();   // 1.2.0: from the last check only — no 
     <p class="muted">Let someone scan this with their Seal Chat — on their computer's camera or their phone — or send them the ID.</p>
     <div class="qr-box"><img id="meQr" alt="Your Seal Chat ID as a QR code"><div id="meQrWait" class="spinner"></div></div>
     <p id="meHandle" class="me-handle hidden"></p>
+    <p id="mePq" class="me-pq hidden"></p><!-- 1.5.0 -->
     <p id="meIdText" class="id-text selectable"></p>
     <div class="row gap two-btn"><button id="meCopy" class="btn grow">Copy ID</button><button id="meShare" class="btn primary grow hidden">Share…</button></div>
     <div class="error" id="meErr"></div>
@@ -290,6 +291,8 @@ $webUpdate = sc_update_available();   // 1.2.0: from the last check only — no 
   <header class="page-head"><button class="icon-btn back" data-close aria-label="Back">‹</button><h2 id="ctTitle">Contact</h2></header>
   <div class="page-body">
     <div class="ct-top"><div id="ctAvatar"></div><div class="grow"><b id="ctName"></b><div id="ctSub" class="muted small"></div></div></div>
+    <!-- 1.5.0: post-quantum encryption with them -->
+    <div id="ctPq" class="hidden"></div>
     <div id="ctRequest" class="hidden">
       <p class="tip"><b id="ctReqName"></b> wants to chat with you. Accept only if you know who this is — check their safety number with them below.</p>
       <button id="ctAccept" class="btn primary wide">Accept</button>

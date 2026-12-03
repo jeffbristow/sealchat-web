@@ -261,6 +261,18 @@ body.sc-emoji-open .composer { padding-bottom: 8px; }                           
 .sid-addr a { font-weight: 600; word-break: break-all; }
 .sid-proofs { margin: 4px 0 8px 20px; padding: 0; }
 .sid-proofs li { margin: 3px 0; }
+
+/* 1.5.0: post-quantum encryption (Seal Chat 1.12.1+) — blue, so it isn't mistaken for "verified" */
+.contact .pq-mark { flex: none; font-size: 12px; line-height: 1; color: #5aa9ff; }
+.pq-pill { flex: none; display: inline-flex; align-items: center; gap: 2px; font-size: var(--fs-cap); font-weight: 400; line-height: 1.5; padding: 0 8px 0 6px; border-radius: 10px; background: #142a44; color: #5aa9ff; white-space: nowrap; }
+@media (max-width: 600px) { .pq-pill .pq-t { display: none; } .pq-pill { padding: 0 6px; } }   /* phones: just 🛡 (like the Seal ID logo), so the name has room */
+.pq-box { display: flex; gap: 12px; align-items: flex-start; border-radius: 12px; padding: 10px 12px; margin: 12px 0; background: var(--bg-3); border: 1px solid var(--line); }
+.pq-box .pq-ic { font-size: 22px; line-height: 1; flex: none; }
+.pq-box b { display: block; margin-bottom: 2px; }
+.pq-box.on { background: #10233a; border-color: #2c5a8f; }
+.pq-box.on b { color: #5aa9ff; }
+.pq-box .mono { font-family: ui-monospace, Consolas, monospace; white-space: nowrap; }
+.me-pq { color: #5aa9ff; font-size: var(--fs-cap); margin: 4px 0; }
 .tip.warn-tip { background: #3a3014; border-color: #5e4a1c; color: var(--amber); }
 /* on a phone the name comes first: the pill shrinks to the Seal ID logo (or ⚠); the contact page has the details */
 @media (max-width: 760px) {

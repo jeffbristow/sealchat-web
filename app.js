@@ -355,7 +355,9 @@
         : sid.kind === 'ok' ? '<img class="sid-mark" src="img/sealid.svg" alt="Seal ID" title="' + esc(sid.title) + '">'
         : '<span class="sid-mark warn" title="' + esc(sid.title) + '">⚠</span>';
       return '<button class="contact' + (c.id === currentId ? ' active' : '') + (c.status === 'pending-in' || c.status === 'failed' ? ' request' : '') + '" data-id="' + esc(c.id) + '">'
-        + avatarHtml(c) + '<span class="meta"><span class="top"><span class="nm">' + esc(c.name) + '</span>' + mark + '<span class="when">' + esc(shortWhen(c.lastAt)) + '</span></span>'
+        + avatarHtml(c) + '<span class="meta"><span class="top"><span class="nm">' + esc(c.name) + '</span>' + mark
+        + (c.pq ? '<span class="pq-mark" title="Post-quantum encryption (ML-KEM-768 + X25519)">🛡</span>' : '')   // 1.5.0
+        + '<span class="when">' + esc(shortWhen(c.lastAt)) + '</span></span>'
         + '<span class="bottom"><span class="last">' + esc(last) + '</span>' + (c.unread ? '<span class="unread">' + c.unread + '</span>' : '') + '</span></span></button>';
     }).join('');
   }
@@ -408,6 +410,19 @@
       pill.innerHTML = (sid.kind === 'ok' ? '<img src="img/sealid.svg" alt="">' : sid.kind === 'warn' ? '<span>⚠</span>' : '') + '<span class="sid-t">' + esc(sid.label) + '</span>';
       pill.setAttribute('aria-label', sid.label);
     }
+    $('chPq').classList.toggle('hidden', !c.pq);                 // 1.5.0: post-quantum badge
+  }
+
+  /* 1.5.0: post-quantum encryption with a contact (Seal Chat 1.12.1+): a box at the top of their page */
+  function pqBoxHtml(c, d) {
+    var name = d.pqName || 'ML-KEM-768 + X25519';
+    var sub = d.key && d.key.pqFp ? '<div class="muted small">Their post-quantum subkey <span class="mono">…' + esc(d.key.pqFp.split(' ').slice(-4).join(' ')) + '</span></div>' : '';
+    if (c.pq && d.mePq === undefined) return '<div class="pq-box on"><span class="pq-ic" aria-hidden="true">🛡</span><div><b>Post-quantum encryption</b><div>Your messages to them are encrypted with ' + esc(name) + '.</div></div></div>';   // (before the details arrive)
+    if (c.pq && d.mePq) return '<div class="pq-box on"><span class="pq-ic" aria-hidden="true">🛡</span><div><b>Post-quantum encryption, both ways</b><div>Messages between you are encrypted with ' + esc(name) + ' (RFC 9980): even someone who records them today couldn\'t read them later with a quantum computer.</div>' + sub + '</div></div>';
+    if (c.pq) return '<div class="pq-box on"><span class="pq-ic" aria-hidden="true">🛡</span><div><b>Post-quantum encryption for your messages to them</b><div>Their messages to you switch over once your key has its post-quantum subkey (Seal Chat on your computer → Settings).</div>' + sub + '</div></div>';
+    if (d.mePq) return '<div class="pq-box"><span class="pq-ic" aria-hidden="true">🔒</span><div><b>Classic encryption</b><div class="muted small">Their Seal Chat has no post-quantum key yet. Once they update to 1.12.0 or newer, both directions switch over by themselves.</div></div></div>';
+    if (d.mePq === false) return '<div class="pq-box"><span class="pq-ic" aria-hidden="true">🔒</span><div><b>Classic encryption</b><div class="muted small">Post-quantum encryption starts by itself once both of you run Seal Chat 1.12.0 or newer.</div></div></div>';
+    return '';   // an older Seal Chat on your computer doesn't say
   }
 
   /* 1.4.0: a contact's Seal ID, as your computer checked it (Seal Chat 1.11.0+).
@@ -865,6 +880,9 @@
       // 1.3.0: your name@domain (set in the desktop app's Settings), if you have one
       $('meHandle').textContent = r.handle ? 'Your name: ' + r.handle + ' — people can add you with just this' : '';
       $('meHandle').classList.toggle('hidden', !r.handle);
+      // 1.5.0: your key's post-quantum subkey (Seal Chat 1.12.1+ says whether it has one)
+      $('mePq').classList.toggle('hidden', !r.pq);
+      if (r.pq) $('mePq').textContent = '🛡 Post-quantum encryption on — your key has an ' + (r.pqName || 'ML-KEM-768 + X25519') + ' subkey';
       $('meQr').src = r.qr;
     } catch (e) { $('meErr').textContent = e.message; }
     finally { $('meQrWait').classList.add('hidden'); }
@@ -896,6 +914,8 @@
     $('ctTitle').textContent = c.name; $('ctName').textContent = c.name;
     $('ctAvatar').innerHTML = avatarHtml(c, 'lg');
     $('ctSub').textContent = statusText(c) + (c.verified ? ' · ✓ verified' : '');
+    var pqh = c.status === 'accepted' ? pqBoxHtml(c, d) : '';          // 1.5.0
+    $('ctPq').innerHTML = pqh; $('ctPq').classList.toggle('hidden', !pqh);
     var req = c.status === 'pending-in';
     $('ctRequest').classList.toggle('hidden', !req); $('ctReqName').textContent = c.name;
     $('ctFailed').classList.toggle('hidden', c.status !== 'failed');

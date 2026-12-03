@@ -25,7 +25,7 @@ if (!defined('SEALCHAT_WEB')) {
     http_response_code(404);
     exit;
 }
-const SEALCHAT_WEB_VERSION = '1.4.0';   // 1.3.2: one phone, any of your linked devices (relay.php) · 1.4.0: contacts' Seal IDs
+const SEALCHAT_WEB_VERSION = '1.5.0';   // 1.3.2: one phone, any of your linked devices (relay.php) · 1.4.0: contacts' Seal IDs · 1.5.0: post-quantum encryption shown
 
 function sc_config(): array
 {
